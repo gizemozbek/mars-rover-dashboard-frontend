@@ -13,7 +13,7 @@ export const WebSocketProvider = ({ children }) => {
 
   //WebSocket bağlantısı
   useEffect(() => {
-    const WS_URL = "ws://BACKEND_ADRESI/ws/react_client_1";
+    const WS_URL = "ws://BACKEND_ADRESI/ws/react_client_1"; //Websocket adresi backendcilerden alınıp değiştirilecek 
 
     const socket = new WebSocket(WS_URL);
     socketRef.current = socket;
