@@ -1,13 +1,281 @@
-body {
-  margin: 0;
-  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
-    'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue',
-    sans-serif;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
 }
 
-code {
-  font-family: source-code-pro, Menlo, Monaco, Consolas, 'Courier New',
-    monospace;
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "SF Pro Text",
+    "SF Pro Display", sans-serif;
+}
+
+/*Tema değişkenleri*/
+.app-root {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 32px;
+  transition: background 0.3s ease, color 0.3s ease;
+}
+
+.theme-light {
+  --bg: radial-gradient(circle at top left, #e5edff 0, #fdfbff 40%, #fefcfb 100%);
+  --text-main: #0f172a;
+  --text-subtle: #6b7280;
+  --card-bg: rgba(255, 255, 255, 0.9);
+  --card-border: rgba(255, 255, 255, 0.7);
+  --header-bg: rgba(255, 255, 255, 0.75);
+  --json-bg: #0f172a;
+  --json-text: #e5e7eb;
+  --accent: #007aff;
+  --accent-soft: rgba(0, 122, 255, 0.1);
+  --button-text: #ffffff;
+}
+
+.theme-dark {
+  --bg: radial-gradient(circle at top left, #020617 0, #020617 45%, #020617 100%);
+  --text-main: #f9fafb;
+  --text-subtle: #9ca3af;
+  --card-bg: rgba(15, 23, 42, 0.9);
+  --card-border: rgba(148, 163, 184, 0.4);
+  --header-bg: rgba(15, 23, 42, 0.85);
+  --json-bg: #020617;
+  --json-text: #e5e7eb;
+  --accent: #0a84ff;
+  --accent-soft: rgba(10, 132, 255, 0.12);
+  --button-text: #e5e7eb;
+}
+
+.app-root.theme-light {
+  background: var(--bg);
+  color: var(--text-main);
+}
+
+.app-root.theme-dark {
+  background: var(--bg);
+  color: var(--text-main);
+}
+
+/*Kart*/
+.app-card {
+  width: 100%;
+  max-width: 960px;
+  border-radius: 28px;
+  padding: 24px 28px 30px;
+  background: var(--card-bg);
+  border: 1px solid var(--card-border);
+  box-shadow: 0 18px 45px rgba(15, 23, 42, 0.18);
+}
+
+/*Header(glass/blur)*/
+.app-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  margin-bottom: 20px;
+  padding: 10px 16px;
+  border-radius: 999px;
+}
+
+.glass-header {
+  background: var(--header-bg);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border: 1px solid var(--card-border);
+}
+
+/*Title*/
+.app-title h1 {
+  font-size: 20px;
+  font-weight: 600;
+  margin: 0;
+}
+
+.app-eyebrow {
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: var(--text-subtle);
+}
+
+.app-subtitle {
+  margin: 2px 0 0;
+  font-size: 13px;
+  color: var(--text-subtle);
+}
+
+/*Header sağ taraf*/
+.app-header-right {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.status-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: var(--accent-soft);
+  font-size: 11px;
+  color: var(--accent);
+}
+
+.status-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 999px;
+  background: var(--accent);
+}
+
+/*Tema geçişi*/
+.theme-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 8px;
+  border-radius: 999px;
+  border: 1px solid var(--card-border);
+  background: transparent;
+  cursor: pointer;
+  font-size: 11px;
+  color: var(--text-subtle);
+  position: relative;
+  overflow: hidden;
+}
+
+.theme-toggle-thumb {
+  width: 18px;
+  height: 18px;
+  border-radius: 999px;
+  background: linear-gradient(135deg, #ffffff, #e5e7eb);
+  box-shadow: 0 2px 6px rgba(15, 23, 42, 0.15);
+  transition: transform 0.18s ease;
+}
+
+.theme-dark .theme-toggle-thumb.dark {
+  transform: translateX(16px);
+}
+
+.theme-light .theme-toggle-thumb.light {
+  transform: translateX(0);
+}
+
+/*İçerik düzeni*/
+.app-content {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 1.2fr);
+  gap: 18px;
+  margin-top: 12px;
+}
+
+@media (max-width: 768px) {
+  .app-content {
+    grid-template-columns: 1fr;
+  }
+
+  .app-header {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
+
+/*Paneller*/
+.panel {
+  padding: 18px 18px 20px;
+  border-radius: 20px;
+  border: 1px solid var(--card-border);
+  background: rgba(255, 255, 255, 0.02);
+}
+
+.theme-dark .panel {
+  background: rgba(15, 23, 42, 0.7);
+}
+
+.panel h2 {
+  margin: 0 0 4px;
+  font-size: 16px;
+}
+
+.panel-caption {
+  margin: 0 0 12px;
+  font-size: 12px;
+  color: var(--text-subtle);
+}
+
+/*JSON viewer*/
+.json-viewer {
+  margin: 0;
+  margin-top: 6px;
+  background: var(--json-bg);
+  color: var(--json-text);
+  padding: 12px 14px;
+  border-radius: 14px;
+  font-size: 12px;
+  overflow-x: auto;
+}
+
+/*Empty state*/
+.empty-state {
+  padding: 14px 14px;
+  border-radius: 14px;
+  border: 1px dashed var(--card-border);
+  font-size: 13px;
+  color: var(--text-subtle);
+}
+
+/*Butonlar*/
+.primary-button {
+  padding: 10px 18px;
+  border-radius: 999px;
+  border: none;
+  background: var(--accent);
+  color: var(--button-text);
+  font-size: 14px;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  box-shadow: 0 8px 18px rgba(37, 99, 235, 0.35);
+}
+
+.hint-card {
+  margin-top: 14px;
+  padding: 10px 12px;
+  border-radius: 14px;
+  background: rgba(148, 163, 184, 0.08);
+  font-size: 11px;
+  color: var(--text-subtle);
+}
+
+.hint-card code {
+  font-family: "SF Mono", ui-monospace, Menlo, Monaco, Consolas, "Liberation Mono",
+    "Courier New", monospace;
+  font-size: 11px;
+}
+
+.primary-button:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 18px 40px rgba(37, 99, 235, 0.75);
+  filter: brightness(1.05);
+}
+
+.primary-button:active {
+  transform: translateY(0);
+  box-shadow: 0 8px 20px rgba(37, 99, 235, 0.6);
+}
+
+/*Tema toggle butonu için ufak hover*/
+.theme-toggle {
+  transition: transform 0.15s ease, box-shadow 0.15s ease, background 0.15s ease;
+}
+
+.theme-toggle:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 12px 30px rgba(15, 23, 42, 0.35);
 }
