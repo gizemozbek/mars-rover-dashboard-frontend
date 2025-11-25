@@ -1,17 +1,10 @@
 import React from "react";
 import { useWebSocket } from "./WebSocketProvider";
+import ControlPanel from "./ControlPanel";
 
 function App() {
-  const { sensorData, sendCommand } = useWebSocket();
-
-  const handleTestCommand = () => {
-    sendCommand({
-      hedef: "rpi_1",
-      komut: "ileri",
-      motor_id: 1,
-      adim: 100,
-    });
-  };
+  // Sadece sensör verisini alıyoruz, komut göndermeyi ControlPane'de halledicez
+  const { sensorData } = useWebSocket() || {};
 
   return (
     <div
@@ -93,7 +86,7 @@ function App() {
           style={{
             padding: "24px 28px 26px",
             display: "grid",
-            gridTemplateColumns: "minmax(0, 1.3fr) minmax(0, 1fr)",
+            gridTemplateColumns: "minmax(0, 1.3fr) minmax(0, 1fr)", // İki sütunlu yapı
             gap: "24px",
           }}
         >
@@ -180,85 +173,17 @@ function App() {
             </div>
           </div>
 
-          {/* Sağ: kontrol paneli */}
+          {/* 2. SAĞ TARAF */}
           <div
             style={{
-              borderRadius: "18px",
-              border: "1px solid rgba(209, 213, 219, 0.6)",
-              background:
-                "linear-gradient(145deg, #f0fdf4 0%, #ecfdf5 40%, #e0f2fe 100%)",
-              padding: "18px 18px 16px",
               display: "flex",
               flexDirection: "column",
-              gap: "18px", 
+              justifyContent: "flex-start",
             }}
           >
-            <div>
-              <h2
-                style={{
-                  margin: 0,
-                  marginBottom: "6px",
-                  fontSize: "16px",
-                  color: "#064e3b",
-                  display: "flex",
-                  alignItems: "center",
-                  gap: "8px",
-                }}
-              >
-                <span style={{ fontSize: "18px" }}>🕹</span>
-                <span>Kontrol Paneli</span>
-              </h2>
-              <p
-                style={{
-                  margin: 0,
-                  fontSize: "13px",
-                  color: "#4b5563",
-                  lineHeight: 1.5,
-                }}
-              >
-                Test amaçlı, RPi&apos;ye <b>&quot;Motor 1 ileri&quot;</b> komutu
-                göndermek için butona tıklayabilirsin.
-              </p>
-            </div>
+            {/*bileşenler */}
+            <ControlPanel />
 
-            {/*Buton*/} 
-            <div
-              style={{
-                display: "flex",
-                justifyContent: "center",
-                marginTop: "8px",
-              }}
-            >
-              <button
-                onClick={handleTestCommand}
-                style={{
-                  padding: "11px 18px",
-                  borderRadius: "999px",
-                  border: "none",
-                  cursor: "pointer",
-                  fontSize: "14px",
-                  fontWeight: 600,
-                  color: "white",
-                  background:
-                    "linear-gradient(135deg, #22c55e 0%, #16a34a 40%, #14b8a6 100%)",
-                  boxShadow: "0 14px 30px rgba(16, 185, 129, 0.35)",
-                  transition:
-                    "transform 0.15s ease-out, box-shadow 0.15s ease-out",
-                }}
-                onMouseEnter={(e) => {
-                  e.currentTarget.style.transform = "translateY(-1px)";
-                  e.currentTarget.style.boxShadow =
-                    "0 18px 40px rgba(16, 185, 129, 0.42)";
-                }}
-                onMouseLeave={(e) => {
-                  e.currentTarget.style.transform = "translateY(0)";
-                  e.currentTarget.style.boxShadow =
-                    "0 14px 30px rgba(16, 185, 129, 0.35)";
-                }}
-              >
-                Motor 1 İleri Komutu Gönder
-              </button>
-            </div>
           </div>
         </div>
       </div>
